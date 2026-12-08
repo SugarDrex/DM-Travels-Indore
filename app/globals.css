@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Colours follow the system setting: light by default, dark when the device is dark. */
+:root {
+  --bg: 252 250 244;
+  --surface: 255 255 255;
+  --ink: 14 30 56;
+  --muted: 84 96 120;
+  --line: 220 226 236;
+  --brand: 22 64 130;
+  --navy: 11 31 58;
+  --paper: 241 236 222;
+  --gold: 184 134 11;
+  --gold-soft: 248 240 214;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: 7 18 36;
+    --surface: 14 30 56;
+    --ink: 241 236 222;
+    --muted: 166 180 204;
+    --line: 36 56 90;
+    --brand: 110 160 240;
+    --navy: 11 31 58;
+    --gold: 232 190 86;
+    --gold-soft: 42 36 18;
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg text-ink font-body antialiased;
+  }
+  ::selection {
+    background: rgb(var(--gold) / 0.35);
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--gold));
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
