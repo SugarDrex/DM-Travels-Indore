@@ -1,21 +1,21 @@
+// app/layout.tsx
 import type { Metadata, Viewport } from "next";
- 
 import Script from "next/script";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { site } from "@/lib/site";
 
-// Fonts are downloaded at build time and served from your own domain.
- 
- 
-
-const title = "Taxi Service in Indore and Ujjain | Innova and Ertiga Cabs | DM Travels Indore";
+const title =
+  "Taxi Service in Indore & Ujjain | Innova & Ertiga Cabs | DM Travels Indore";
 const description =
-  "DM Travels Indore runs Innova and Ertiga cabs between Indore and Ujjain, with airport and railway station transfers, local city rides and Mahakaleshwar darshan trips. Book on WhatsApp or call.";
+  "Book reliable Innova and Ertiga taxi service in Indore and Ujjain. Airport transfers, railway station pickups, Mahakaleshwar darshan, Maheshwar & Mandu trips. Fixed fare, 24×7 WhatsApp booking.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title,
+  title: {
+    default: title,
+    template: `%s | ${site.name}`,
+  },
   description,
   applicationName: site.name,
   keywords: [
@@ -27,8 +27,14 @@ export const metadata: Metadata = {
     "Ujjain taxi service",
     "Indore airport taxi",
     "Mahakaleshwar darshan cab",
+    "Indore to Maheshwar taxi",
+    "Indore to Mandu cab",
+    "best taxi service Indore",
+    "outstation cab Indore",
   ],
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title,
     description,
@@ -36,8 +42,20 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "en_IN",
     type: "website",
+    images: [
+      {
+        url: "/og-image.jpg", // add a good 1200×630 image
+        width: 1200,
+        height: 630,
+        alt: "DM Travels Indore - Innova & Ertiga Taxi",
+      },
+    ],
   },
-  twitter: { card: "summary", title, description },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
   robots: {
     index: true,
     follow: true,
@@ -49,8 +67,9 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  // Google Search Console: set NEXT_PUBLIC_GSC_VERIFICATION in Vercel to the code from Search Console.
-  verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION,
+  },
   other: {
     "geo.region": site.geo.region,
     "geo.placename": site.geo.placename,
@@ -64,13 +83,18 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: light)", color: "#FCFAF4" },
     { media: "(prefers-color-scheme: dark)", color: "#071224" },
   ],
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en"  >
-      <body className="pb-20 md:pb-0">
+    <html lang="en">
+      <body className="pb-24 md:pb-0 antialiased">
         {children}
+
+        {/* Google Analytics / Ads (optional) */}
         {site.ads.id && (
           <>
             <Script
@@ -78,7 +102,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               strategy="afterInteractive"
             />
             <Script id="google-ads" strategy="afterInteractive">
-              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${site.ads.id}');`}
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${site.ads.id}');
+              `}
             </Script>
           </>
         )}
